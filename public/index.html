@@ -2,13 +2,16 @@
 <html lang="he" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0e0c1d" />
     <title>GlowUp — הגרסה הכי טובה של עצמך</title>
     <meta
       name="description"
-      content="GlowUp לוקח אותך מ'לא יודע מאיפה להתחיל' לתוכנית ברורה לשדרוג עור, שיער, גוף וסטייל."
+      content="GlowUp לוקח אותך מ'לא יודע מאיפה להתחיל' לתוכנית ברורה לשדרוג עור, שיער, גוף וסטייל — עם מעקב התקדמות שמראה לך כמה השתפרת."
     />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,6 +22,8 @@
   </head>
   <body>
     <div class="app">
+      <!-- ============ זרימת ההצטרפות ============ -->
+
       <!-- מסך 1: פתיחה רגשית -->
       <section class="screen screen--welcome is-active" id="screen-welcome">
         <div class="welcome-glow"></div>
@@ -32,8 +37,13 @@
           <div class="pillars">
             <span>✨ עור</span><span>💇 שיער</span><span>💪 גוף</span><span>👕 סטייל</span>
           </div>
+          <div class="welcome-steps">
+            <div class="wstep"><b>1</b> עונים על שאלון קצר</div>
+            <div class="wstep"><b>2</b> מקבלים תוכנית אישית</div>
+            <div class="wstep"><b>3</b> מסמנים משימות ורואים התקדמות</div>
+          </div>
           <button class="btn btn--primary" id="start-btn">בוא/י נתחיל</button>
-          <p class="reassure">⏱️ לוקח 2-3 דקות · 🔒 התמונות שלך פרטיות</p>
+          <p class="reassure">⏱️ לוקח 2-3 דקות · 🔒 התמונות שלך נשארות אצלך</p>
         </div>
       </section>
 
@@ -56,7 +66,7 @@
           <h2>הוסף/י סלפי (לא חובה)</h2>
           <p class="muted">
             תמונה עוזרת לנו לזהות הזדמנויות אישיות לעור, לתספורת ולמבנה הפנים.
-            זה אופציונלי לגמרי — אפשר גם לדלג.
+            היא גם תהיה תמונת ה"לפני" שלך — כדי שתוכל/י לראות כמה התקדמת.
           </p>
           <label class="uploader" id="uploader">
             <input type="file" accept="image/*" id="photo-input" hidden />
@@ -67,7 +77,7 @@
             <img class="uploader__preview" id="photo-preview" alt="תצוגה מקדימה" hidden />
           </label>
           <p class="privacy-note">
-            🔒 התמונה נשלחת מוצפנת לניתוח חד-פעמי בלבד, לא משותפת עם אף אחד, ולא נשמרת בשרת.
+            🔒 התמונה מנותחת פעם אחת ונשמרת <b>רק על המכשיר שלך</b> — לא בשרת, לא אצל אף אחד אחר.
           </p>
           <div class="photo-actions">
             <button class="btn btn--primary" id="analyze-btn">בנה/י את התוכנית שלי</button>
@@ -76,19 +86,14 @@
         </div>
       </section>
 
-      <!-- מסך 4: טעינה -->
+      <!-- מסך טעינה -->
       <section class="screen screen--loading" id="screen-loading">
         <div class="loader-ring"></div>
         <h2 id="loading-text">בונים את תוכנית ה-GlowUp שלך…</h2>
         <p class="muted" id="loading-sub">מנתחים את התשובות ומתאימים צעדים אישיים</p>
       </section>
 
-      <!-- מסך 5: תוצאות -->
-      <section class="screen screen--result" id="screen-result">
-        <div class="result-body" id="result-body"><!-- מוזרק ע"י JS --></div>
-      </section>
-
-      <!-- שגיאה -->
+      <!-- מסך שגיאה -->
       <section class="screen screen--error" id="screen-error">
         <div class="error-card">
           <div class="error-emoji">😅</div>
@@ -96,6 +101,48 @@
           <button class="btn btn--primary" id="error-retry">נסה/י שוב</button>
         </div>
       </section>
+
+      <!-- ============ האפליקציה (אחרי שיש תוכנית) ============ -->
+
+      <!-- טאב: התוכנית -->
+      <section class="screen screen--tab" id="screen-plan">
+        <div class="tab-content" id="plan-body"><!-- מוזרק ע"י JS --></div>
+      </section>
+
+      <!-- טאב: משימות -->
+      <section class="screen screen--tab" id="screen-tasks">
+        <div class="tab-content" id="tasks-body"><!-- מוזרק ע"י JS --></div>
+      </section>
+
+      <!-- טאב: התקדמות -->
+      <section class="screen screen--tab" id="screen-progress">
+        <div class="tab-content" id="progress-body"><!-- מוזרק ע"י JS --></div>
+        <input type="file" accept="image/*" id="progress-photo-input" hidden />
+      </section>
+
+      <!-- טאב: פרופיל -->
+      <section class="screen screen--tab" id="screen-profile">
+        <div class="tab-content" id="profile-body"><!-- מוזרק ע"י JS --></div>
+      </section>
+
+      <!-- ניווט תחתון -->
+      <nav class="bottom-nav" id="bottom-nav" hidden>
+        <button class="nav-item is-active" data-tab="plan">
+          <span class="nav-emoji">🗺️</span><span>תוכנית</span>
+        </button>
+        <button class="nav-item" data-tab="tasks">
+          <span class="nav-emoji">✅</span><span>משימות</span>
+        </button>
+        <button class="nav-item" data-tab="progress">
+          <span class="nav-emoji">📈</span><span>התקדמות</span>
+        </button>
+        <button class="nav-item" data-tab="profile">
+          <span class="nav-emoji">👤</span><span>פרופיל</span>
+        </button>
+      </nav>
+
+      <!-- טוסט חגיגה -->
+      <div class="toast" id="toast" hidden></div>
     </div>
 
     <script src="/app.js"></script>
