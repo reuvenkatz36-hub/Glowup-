@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e0c1d" />
+    <title>GlowUp — הגרסה הכי טובה של עצמך</title>
+    <meta
+      name="description"
+      content="GlowUp לוקח אותך מ'לא יודע מאיפה להתחיל' לתוכנית ברורה לשדרוג עור, שיער, גוף וסטייל."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- מסך 1: פתיחה רגשית -->
+      <section class="screen screen--welcome is-active" id="screen-welcome">
+        <div class="welcome-glow"></div>
+        <div class="welcome-content">
+          <div class="logo">Glow<span>Up</span></div>
+          <h1>מוכן/ה להפוך לגרסה הכי טובה של עצמך?</h1>
+          <p class="subtitle">
+            לא עוד בלבול וטיפים אקראיים מהרשת. תוכנית אחת ברורה —
+            עור, שיער, גוף וסטייל — שבנויה בדיוק בשבילך.
+          </p>
+          <div class="pillars">
+            <span>✨ עור</span><span>💇 שיער</span><span>💪 גוף</span><span>👕 סטייל</span>
+          </div>
+          <button class="btn btn--primary" id="start-btn">בוא/י נתחיל</button>
+          <p class="reassure">⏱️ לוקח 2-3 דקות · 🔒 התמונות שלך פרטיות</p>
+        </div>
+      </section>
+
+      <!-- מסך 2: שאלון -->
+      <section class="screen screen--quiz" id="screen-quiz">
+        <header class="quiz-header">
+          <button class="back-btn" id="quiz-back" aria-label="חזרה">›</button>
+          <div class="progress"><div class="progress__bar" id="quiz-progress"></div></div>
+        </header>
+        <div class="quiz-body" id="quiz-body"><!-- מוזרק ע"י JS --></div>
+      </section>
+
+      <!-- מסך 3: העלאת תמונה -->
+      <section class="screen screen--photo" id="screen-photo">
+        <header class="quiz-header">
+          <button class="back-btn" id="photo-back" aria-label="חזרה">›</button>
+          <div class="progress"><div class="progress__bar" style="width: 92%"></div></div>
+        </header>
+        <div class="photo-body">
+          <h2>הוסף/י סלפי (לא חובה)</h2>
+          <p class="muted">
+            תמונה עוזרת לנו לזהות הזדמנויות אישיות לעור, לתספורת ולמבנה הפנים.
+            זה אופציונלי לגמרי — אפשר גם לדלג.
+          </p>
+          <label class="uploader" id="uploader">
+            <input type="file" accept="image/*" id="photo-input" hidden />
+            <div class="uploader__inner" id="uploader-inner">
+              <div class="uploader__icon">📸</div>
+              <span>לחצ/י להעלאת תמונה</span>
+            </div>
+            <img class="uploader__preview" id="photo-preview" alt="תצוגה מקדימה" hidden />
+          </label>
+          <p class="privacy-note">
+            🔒 התמונה נשלחת מוצפנת לניתוח חד-פעמי בלבד, לא משותפת עם אף אחד, ולא נשמרת בשרת.
+          </p>
+          <div class="photo-actions">
+            <button class="btn btn--primary" id="analyze-btn">בנה/י את התוכנית שלי</button>
+            <button class="btn btn--ghost" id="skip-photo">דלג/י בלי תמונה</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- מסך 4: טעינה -->
+      <section class="screen screen--loading" id="screen-loading">
+        <div class="loader-ring"></div>
+        <h2 id="loading-text">בונים את תוכנית ה-GlowUp שלך…</h2>
+        <p class="muted" id="loading-sub">מנתחים את התשובות ומתאימים צעדים אישיים</p>
+      </section>
+
+      <!-- מסך 5: תוצאות -->
+      <section class="screen screen--result" id="screen-result">
+        <div class="result-body" id="result-body"><!-- מוזרק ע"י JS --></div>
+      </section>
+
+      <!-- שגיאה -->
+      <section class="screen screen--error" id="screen-error">
+        <div class="error-card">
+          <div class="error-emoji">😅</div>
+          <h2 id="error-text">משהו השתבש</h2>
+          <button class="btn btn--primary" id="error-retry">נסה/י שוב</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
